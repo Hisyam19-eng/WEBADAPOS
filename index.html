@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Akademik & Pencarian Kode Pos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎓 Sistem Akademik & Informasi Kode Pos</h1>
+            <p>Proyek Pemrograman Web - Dynamic Form & Search</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- BAGIAN 1: FORM REGISTRASI -->
+        <section class="card" id="registrasi">
+            <h2>📝 Form Registrasi Mahasiswa</h2>
+            <form id="formMahasiswa">
+                <div class="form-group autocomplete-wrapper">
+                    <label for="nama">Nama Mahasiswa:</label>
+                    <input type="text" id="nama" placeholder="Ketik nama untuk rekomendasi..." autocomplete="off" required>
+                    <div id="nama-autocomplete" class="autocomplete-list"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nim">NIM:</label>
+                    <input type="text" id="nim" placeholder="Contoh: 20241001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="matkul">Mata Kuliah:</label>
+                    <select id="matkul" required>
+                        <option value="">-- Pilih Mata Kuliah --</option>
+                        <option value="Pemrograman Web">Pemrograman Web</option>
+                        <option value="Basis Data">Basis Data</option>
+                        <option value="Pemrograman Berorientasi Objek">Pemrograman Berorientasi Objek</option>
+                        <option value="Jaringan Komputer">Jaringan Komputer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dosen">Dosen Pengampu:</label>
+                    <select id="dosen" required>
+                        <option value="">-- Pilih Dosen --</option>
+                        <option value="Dr. Ahmad Santoso, M.Kom">Dr. Ahmad Santoso, M.Kom</option>
+                        <option value="Budi Wijaya, M.T">Budi Wijaya, M.T</option>
+                        <option value="Siti Nurhaliza, M.Sc">Siti Nurhaliza, M.Sc</option>
+                        <option value="Adi Prasetyo, M.Kom">Adi Prasetyo, M.Kom</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Daftarkan Mahasiswa</button>
+            </form>
+            <div id="hasil-registrasi" class="result-box"></div>
+        </section>
+
+        <!-- BAGIAN 2: PENCARIAN KODE POS -->
+        <section class="card" id="kodepos">
+            <h2>📮 Pencarian Kode Pos Indonesia</h2>
+            <p class="subtitle">Pilih wilayah secara bertahap untuk menemukan kode pos yang akurat.</p>
+            
+            <div class="search-form">
+                <div class="form-group">
+                    <label for="provinsi">Provinsi:</label>
+                    <select id="provinsi">
+                        <option value="">-- Pilih Provinsi --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="kabupaten">Kabupaten/Kota:</label>
+                    <select id="kabupaten" disabled>
+                        <option value="">-- Pilih Provinsi Terlebih Dahulu --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="kecamatan">Kecamatan:</label>
+                    <select id="kecamatan" disabled>
+                        <option value="">-- Pilih Kabupaten/Kota --</option>
+                    </select>
+                </div>
+
+                <button id="btn-cari" class="btn-primary" disabled> Cari Kode Pos</button>
+            </div>
+
+            <div id="hasil-kodepos" class="result-box"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Proyek Pemrograman Web | Dibuat dengan HTML, CSS & JavaScript Murni</p>
+    </footer>
+
+    <script src="bebas.js"></script>
+</body>
+</html>
